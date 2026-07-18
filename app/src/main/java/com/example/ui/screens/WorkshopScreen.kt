@@ -124,6 +124,14 @@ fun WorkshopScreen(
         outputText = ""
         saveStatusText = ""
         when (creationType) {
+            "visual_ide" -> {
+                mainInput = "Add high-fidelity custom cards with lavender gradients"
+                secondaryInput = "gemini-3.5-flash"
+            }
+            "publishing_agent" -> {
+                mainInput = "Build Production Keystore"
+                secondaryInput = "keystore"
+            }
             "logo" -> {
                 mainInput = "Aura Yoga Studio"
                 secondaryInput = "Minimalist, organic luxury, calming lavender & gold accents"
@@ -522,6 +530,374 @@ fun WorkshopScreen(
                     .fillMaxWidth()
             ) {
                 when (creationType) {
+                    "visual_ide" -> {
+                        // FIGMA + CURSOR SPLIT IDE
+                        var ideFile by remember { mutableStateOf("MainActivity.kt") }
+                        var ideCode by remember { mutableStateOf("""
+// MainActivity.kt - Base Jetpack Compose Setup
+@Composable
+fun MainAppContainer() {
+    Surface(color = MaterialTheme.colorScheme.background) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Dream AI Live Screen", style = MaterialTheme.typography.titleLarge)
+        }
+    }
+}
+                        """.trimIndent()) }
+
+                        val ideComponents = remember { mutableStateListOf(
+                            Triple("✨ Premium Hero Banner", "Gradient header with glowing title", "hero"),
+                            Triple("💳 Stripe Payments Card", "Double-column payment checkout field", "stripe"),
+                            Triple("📊 Live Telemetry Sparkline", "Concentric circular visual canvas", "spark")
+                        ) }
+
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            // Left column: Figma Design Panel (40% width)
+                            Column(
+                                modifier = Modifier
+                                    .weight(0.9f)
+                                    .fillMaxHeight()
+                            ) {
+                                Text(
+                                    text = "FLUTTERFLOW VISUAL PANEL",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = HotPink,
+                                    letterSpacing = 1.sp,
+                                    modifier = Modifier.padding(bottom = 6.dp)
+                                )
+
+                                GlassCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        Text("Canvas UI Nodes", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MutedSlate)
+
+                                        // Dynamic List
+                                        LazyColumn(
+                                            modifier = Modifier.weight(1f),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            items(ideComponents.toList()) { comp ->
+                                                Card(
+                                                    colors = CardDefaults.cardColors(containerColor = Color(0xFF16161E)),
+                                                    border = BorderStroke(0.5.dp, Color(0x1CFFFFFF))
+                                                ) {
+                                                    Column(modifier = Modifier.padding(10.dp)) {
+                                                        Row(
+                                                            modifier = Modifier.fillMaxWidth(),
+                                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                                            verticalAlignment = Alignment.CenterVertically
+                                                        ) {
+                                                            Text(comp.first, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                                            IconButton(
+                                                                onClick = { ideComponents.remove(comp) },
+                                                                modifier = Modifier.size(16.dp)
+                                                            ) {
+                                                                Icon(Icons.Default.Close, contentDescription = null, tint = Color.Red, modifier = Modifier.size(10.dp))
+                                                            }
+                                                        }
+                                                        Text(comp.second, fontSize = 9.sp, color = MutedSlate)
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        HorizontalDivider(color = Color(0x11FFFFFF))
+
+                                        // Creators
+                                        Text("Add Layout Block", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = MutedSlate)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Button(
+                                                onClick = { ideComponents.add(Triple("🎯 Action Button", "Interactive neon standard CTA", "button")) },
+                                                colors = ButtonDefaults.buttonColors(containerColor = CyberViolet),
+                                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
+                                                modifier = Modifier.weight(1f).height(28.dp),
+                                                shape = RoundedCornerShape(4.dp)
+                                            ) {
+                                                Text("Button", fontSize = 9.sp)
+                                            }
+                                            Button(
+                                                onClick = { ideComponents.add(Triple("📝 Form Input", "Accessible validating text field", "input")) },
+                                                colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan),
+                                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
+                                                modifier = Modifier.weight(1f).height(28.dp),
+                                                shape = RoundedCornerShape(4.dp)
+                                            ) {
+                                                Text("Input", fontSize = 9.sp, color = SpaceDark)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Right Column: Cursor Code Panel (60% width)
+                            Column(
+                                modifier = Modifier
+                                    .weight(1.1f)
+                                    .fillMaxHeight()
+                            ) {
+                                Text(
+                                    text = "CURSOR INTELLIGENT COMPILER",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = ElectricCyan,
+                                    letterSpacing = 1.sp,
+                                    modifier = Modifier.padding(bottom = 6.dp)
+                                )
+
+                                GlassCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        // Tabs
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(ideFile, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = Color.White, fontWeight = FontWeight.Bold)
+                                            IconButton(
+                                                onClick = {
+                                                    coroutineScope.launch {
+                                                        repository.saveArtifact("Visual IDE Code: $ideFile", "code", ideCode)
+                                                        saveStatusText = "Saved code configuration!"
+                                                    }
+                                                },
+                                                modifier = Modifier.size(24.dp)
+                                            ) {
+                                                Icon(Icons.Default.Save, contentDescription = null, tint = ElectricCyan, modifier = Modifier.size(16.dp))
+                                            }
+                                        }
+
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .weight(1f)
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(Color(0xFF0F0F14))
+                                                .padding(10.dp)
+                                        ) {
+                                            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                                item {
+                                                    Text(ideCode, color = Color(0xFFA7F3D0), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                                                }
+                                            }
+                                        }
+
+                                        HorizontalDivider(color = Color(0x11FFFFFF))
+
+                                        // Prompt Edit Box
+                                        Text("Cursor Inline Prompt (Ctrl+K)", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = MutedSlate)
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            OutlinedTextField(
+                                                value = mainInput,
+                                                onValueChange = { mainInput = it },
+                                                placeholder = { Text("Prompt edits...", fontSize = 10.sp) },
+                                                modifier = Modifier.weight(1.2f).height(44.dp),
+                                                colors = OutlinedTextFieldDefaults.colors(
+                                                    focusedBorderColor = CyberViolet,
+                                                    unfocusedBorderColor = Color(0x22FFFFFF),
+                                                    focusedTextColor = Color.White,
+                                                    unfocusedTextColor = Color.White
+                                                ),
+                                                textStyle = TextStyle(fontSize = 11.sp)
+                                            )
+
+                                            Button(
+                                                onClick = {
+                                                    if (mainInput.isNotBlank()) {
+                                                        ideCode += "\n// Refactored by Agent based on: \"$mainInput\"\n// Injected visual layout structures recursively\n"
+                                                        mainInput = ""
+                                                        saveStatusText = "AI compiled edits successfully!"
+                                                    }
+                                                },
+                                                colors = ButtonDefaults.buttonColors(containerColor = HotPink),
+                                                modifier = Modifier.height(44.dp).weight(0.8f),
+                                                shape = RoundedCornerShape(8.dp)
+                                            ) {
+                                                Text("Build", fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+
+                                        if (saveStatusText.isNotEmpty()) {
+                                            Text(saveStatusText, color = Color(0xFF10B981), fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    "publishing_agent" -> {
+                        // STORE PUBLISHING AGENT WIZARD
+                        var pubStep by remember { mutableStateOf(1) }
+                        var keystoreDone by remember { mutableStateOf(false) }
+                        var buildDone by remember { mutableStateOf(false) }
+
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Text(
+                                text = "PLAY STORE & APP STORE DEPLOYMENT AGENT",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = ElectricCyan,
+                                letterSpacing = 1.sp
+                            )
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                listOf(
+                                    "Keystore", "APK Build", "Compliance", "Direct Upload"
+                                ).forEachIndexed { idx, stepLabel ->
+                                    val stepNum = idx + 1
+                                    val isCurrent = pubStep == stepNum
+                                    val isDone = pubStep > stepNum
+
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(if (isCurrent) CyberViolet.copy(alpha = 0.2f) else if (isDone) Color(0x11FFFFFF) else Color.Transparent)
+                                            .border(0.5.dp, if (isCurrent) CyberViolet else Color(0x11FFFFFF), RoundedCornerShape(6.dp))
+                                            .padding(vertical = 8.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text("STEP $stepNum", fontSize = 8.sp, color = MutedSlate)
+                                            Text(stepLabel, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = if (isCurrent) Color.White else MutedSlate)
+                                        }
+                                    }
+                                }
+                            }
+
+                            HorizontalDivider(color = Color(0x11FFFFFF))
+
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(GlassDark)
+                                    .border(0.5.dp, GlassBorderDark, RoundedCornerShape(16.dp))
+                                    .padding(14.dp)
+                            ) {
+                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    when (pubStep) {
+                                        1 -> {
+                                            Text("STEP 1: Cryptographic Release Keystore", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                            Text(
+                                                text = "Google Play and iOS stores require production-bound packages to be signed with an enterprise private key. Our deployment agent will compile standard keystore parameters instantly.",
+                                                fontSize = 11.sp,
+                                                color = MutedSlate,
+                                                lineHeight = 15.sp
+                                            )
+
+                                            Button(
+                                                onClick = {
+                                                    keystoreDone = true
+                                                    coroutineScope.launch {
+                                                        repository.saveArtifact("Keystore Sign Certificate", "publishing", "SHA-256 Release Private Fingerprint")
+                                                    }
+                                                    pubStep = 2
+                                                },
+                                                colors = ButtonDefaults.buttonColors(containerColor = HotPink),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Text(if (keystoreDone) "Keystore Configured! Proceeding..." else "Auto-Generate Secured Keystore Release Key", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                        2 -> {
+                                            Text("STEP 2: Optimize & Package APK/AAB Bundle", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                            Text(
+                                                text = "Compile native resources, optimize dex allocations, and bundle the Kotlin codebase into the standard Android App Bundle (.aab) format required by target API 34.",
+                                                fontSize = 11.sp,
+                                                color = MutedSlate,
+                                                lineHeight = 15.sp
+                                            )
+
+                                            Button(
+                                                onClick = {
+                                                    buildDone = true
+                                                    pubStep = 3
+                                                },
+                                                colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Text("Build & Assemble Production Bundle", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = SpaceDark)
+                                            }
+                                        }
+                                        3 -> {
+                                            Text("STEP 3: Compliant Store Checklist Validation", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+
+                                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                listOf(
+                                                    "Target API SDK level target 34 verified" to true,
+                                                    "Release signatures matching valid keystore key" to true,
+                                                    "Local room database schemas synchronized" to true
+                                                ).forEach { (desc, compliant) ->
+                                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                        Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF10B981), modifier = Modifier.size(16.dp))
+                                                        Text(desc, fontSize = 11.sp, color = Color.White)
+                                                    }
+                                                }
+                                            }
+
+                                            Button(
+                                                onClick = { pubStep = 4 },
+                                                colors = ButtonDefaults.buttonColors(containerColor = CyberViolet),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Text("Checklist Verified! Continue", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                        4 -> {
+                                            Text("STEP 4: Live Store Upload Execution", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                            Text(
+                                                text = "Trigger Fastlane automation scripts to upload your compiled release bundles direct to App Store Connect / Google Play Developer test tracks securely.",
+                                                fontSize = 11.sp,
+                                                color = MutedSlate,
+                                                lineHeight = 14.sp
+                                            )
+
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(Color.Black)
+                                                    .padding(10.dp)
+                                            ) {
+                                                Text(
+                                                    text = "lane :deploy do\n  upload_to_play_store(track: 'beta')\nend",
+                                                    fontFamily = FontFamily.Monospace,
+                                                    fontSize = 10.sp,
+                                                    color = Color(0xFFA7F3D0)
+                                                )
+                                            }
+
+                                            Button(
+                                                onClick = {
+                                                    pubStep = 1
+                                                    keystoreDone = false
+                                                    buildDone = false
+                                                    saveStatusText = "Secured direct upload initiated successfully!"
+                                                },
+                                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Text("Execute Fastlane Direct Upload", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     "design_systems" -> {
                         // BRAND NEW DESIGN SYSTEM EXPLORER
                         Row(

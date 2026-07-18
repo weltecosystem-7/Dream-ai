@@ -16,3 +16,14 @@
 local.properties
 .env
 debug.keystore
+
+# Web App Node Modules & Artifacts
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/.env.local
+web/.env.*.local
+web/npm-debug.log*
+web/yarn-debug.log*
+web/yarn-error.log*

@@ -217,6 +217,22 @@ fun TelemetryScreen() {
                 badge = "Real-time"
             ),
             ToolSuite(
+                title = "Cursor & Figma Visual IDE",
+                description = "Experience a dual-pane Cursor & Figma IDE with a drag-and-drop UI component canvas, file explorer, and model compilers.",
+                icon = Icons.Default.IntegrationInstructions,
+                route = "workshop/visual_ide",
+                color = Color(0xFFF43F5E),
+                badge = "Cursor IDE"
+            ),
+            ToolSuite(
+                title = "Store Publishing Agent",
+                description = "Automated publishing workflow walking through keystore generation, AAB compilation, release checklists, and App Store uploads.",
+                icon = Icons.Default.CloudUpload,
+                route = "workshop/publishing_agent",
+                color = Color(0xFF38BDF8),
+                badge = "Deploy Agent"
+            ),
+            ToolSuite(
                 title = "Spreadsheet Analyst",
                 description = "Analyze databases, write formulas, and build charts using Gemini-3.1-pro reasoning.",
                 icon = Icons.Default.Analytics,
